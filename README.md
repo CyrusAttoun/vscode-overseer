@@ -12,12 +12,11 @@ Multi-project launcher for VS Code that opens multiple project folders in separa
 
 ## Installation
 
+
 ### From VSIX (Local Install)
 
 1. Package the extension:
-   ```bash
-   npm install
-   npm run compile
+   ```bash   
    npx vsce package
    ```
 
