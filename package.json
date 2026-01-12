@@ -1,0 +1,84 @@
+{
+  "name": "vscode-overseer",
+  "displayName": "Overseer",
+  "description": "Multi-project launcher that opens multiple VS Code windows on startup",
+  "version": "0.0.1",
+  "publisher": "CyrusAttoun",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CyrusAttoun/vscode-overseer"
+  },
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "launcher",
+    "multi-project",
+    "workspace",
+    "startup"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "overseer.launchProjects",
+        "title": "Overseer: Launch Projects"
+      },
+      {
+        "command": "overseer.clearSelections",
+        "title": "Overseer: Clear Saved Selections"
+      }
+    ],
+    "configuration": {
+      "title": "Overseer",
+      "properties": {
+        "overseer.showOnStartup": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the project picker on VS Code startup"
+        },
+        "overseer.maxRecentFolders": {
+          "type": "number",
+          "default": 20,
+          "minimum": 5,
+          "maximum": 50,
+          "description": "Maximum number of recent folders to show"
+        },
+        "overseer.openDelay": {
+          "type": "number",
+          "default": 500,
+          "minimum": 0,
+          "maximum": 2000,
+          "description": "Delay in milliseconds between opening each window"
+        },
+        "overseer.skipCurrentFolder": {
+          "type": "boolean",
+          "default": true,
+          "description": "Skip the current workspace folder from the list"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.54.0",
+    "typescript": "^5.3.0"
+  }
+}
